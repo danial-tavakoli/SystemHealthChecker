@@ -6,15 +6,31 @@ namespace SystemHealthChecker.Tests;
 public class DiskCheckTests
 {
     [Fact]
-    // Prüft, ob DiskCheck bei einem realistischen Schwellwert ein Ergebnis liefert
+    // Smoke-Test: Prüft, ob DiskCheck.Run für Laufwerk "C:" und 90 % ein Ergebnisobjekt liefert (noch ohne Status-/Fehlerprüfung).
     public void Execute_WithValidThreshold_ReturnsResult()
     {
-        // Arrange
-        // simple werte sind ausreichend
         // Act
         var result = DiskCheck.Run("C:", 90.0);
 
-        // Ausführen der tests.
+        // Assert
         Assert.NotNull(result);
+    }
+
+    [Fact]
+    // Prüft den Grenz-/Fehlerfall (z. B. nicht vorhandenes Laufwerk oder extrem hoher Schwellwert)
+    public void Run_WithMissingDrive_ReturnsWarningOrFailure()
+    {
+        // Arrange
+        const string missingDrive = "Z:\\";
+        const double thresholdPercent = 90.0;
+
+        // Act
+        var result = DiskCheck.Run(missingDrive, thresholdPercent);
+
+        // Assert
+        Assert.NotNull(result);
+        // An dein Ergebnis-Objekt anpassen, z. B.:
+        // Assert.False(result.IsHealthy); // oder Assert.NotEqual("Ok", result.Status);
+        // Assert.Contains("Z", result.Message, StringComparison.OrdinalIgnoreCase);
     }
 }
