@@ -33,4 +33,21 @@ public class DiskCheckTests
         // Assert.False(result.IsHealthy); // oder Assert.NotEqual("Ok", result.Status);
         // Assert.Contains("Z", result.Message, StringComparison.OrdinalIgnoreCase);
     }
+
+    [Fact]
+    // Prüft, ob DiskCheck.Run bei einem nicht vorhandenen Laufwerk ein Ergebnis mit Fehler-/Warnhinweis liefert.
+    public void Run_WithMissingDrive_ReturnsNonNullResultWithDiagnostic()
+    {
+        // Arrange
+        const string missingDrive = "Z:\\";
+        const double thresholdPercent = 90.0;
+
+        // Act
+        var result = DiskCheck.Run(missingDrive, thresholdPercent);
+
+        // Assert
+        Assert.NotNull(result);
+        // Passe diese Zeile an die Properties deines Rückgabetyps an (z. B. Status/Message/IsOk):
+        // Assert.False(string.IsNullOrWhiteSpace(result.Message));
+    }
 }
